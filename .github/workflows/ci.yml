@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python --version
+      - name: Tests
+        run: python -m unittest discover -s tests -t .
+      - name: Demo
+        shell: bash
+        run: |
+          python tools/gen_samples.py
+          python -m alarm_flood_analyzer floods samples/week.csv
+      - name: Report exits 1 by design
+        shell: bash
+        run: |
+          code=0
+          python -m alarm_flood_analyzer report samples/week.csv || code=$?
+          echo "exit code $code"
+          test "$code" -eq 1
