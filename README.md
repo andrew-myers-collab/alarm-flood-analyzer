@@ -1,5 +1,7 @@
 # alarm-flood-analyzer
 
+[![ci](https://github.com/andrew-myers-collab/alarm-flood-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/alarm-flood-analyzer/actions/workflows/ci.yml)
+
 Operators miss the important alarm when a console shows hundreds of alarms an hour, when one tag chatters, or when alarms stand for days. Few sites measure this. This tool reads HMI alarm event logs (CSV) and computes alarm rates, floods, chattering, stale and standing alarms, priority mix, and the top bad actors. It compares each metric with a configurable threshold. The default thresholds are in the style of public alarm management guidance.
 
 ## Quick start
