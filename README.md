@@ -136,3 +136,7 @@ Metrics follow the style of public alarm management guidance. This is not a conf
 The tool uses only numbers and short term names from these documents.
 
 All data is synthetic.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
